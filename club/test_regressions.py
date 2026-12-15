@@ -85,7 +85,7 @@ class ReleaseRegressionTests(TestCase):
             self.assertEqual(build_site_payload()["club"]["name"], "Fallback club")
 
     def test_health_and_admin_requirements(self):
-        self.assertEqual(self.client.get("/health/").json(), {"ok": True, "version": "1.0.0"})
+        self.assertEqual(self.client.get("/health/").json(), {"ok": True, "version": "2.0.0"})
         self.assertEqual(self.client.get("/admin/").status_code, 302)
 
     def test_reference_snapshot_does_not_fetch_external_media(self):

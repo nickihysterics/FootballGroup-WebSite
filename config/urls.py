@@ -24,7 +24,7 @@ def health(_request):
             cursor.execute("SELECT 1")
     except Exception:
         return JsonResponse({"ok": False}, status=503)
-    return JsonResponse({"ok": True, "version": "1.0.0"})
+    return JsonResponse({"ok": True, "version": "2.0.0"})
 
 
 urlpatterns = [
