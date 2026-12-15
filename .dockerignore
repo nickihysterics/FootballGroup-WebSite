@@ -11,9 +11,6 @@ __pycache__
 .ruff_cache
 .mypy_cache
 node_modules
-webapp/node_modules
-webapp/.vite
-webapp/.cache
 media
 staticfiles
 npm-debug.log*
@@ -27,7 +24,7 @@ celerybeat-schedule
 .env.*
 .venv/
 node_modules/
-webapp/node_modules/
 docs/
 *.sqlite3
 __pycache__/
+.agents

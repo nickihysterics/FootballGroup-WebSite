@@ -1,10 +1,3 @@
-FROM node:22-alpine AS frontend
-WORKDIR /src/webapp
-COPY webapp/package*.json ./
-RUN npm ci
-COPY webapp/ ./
-RUN npm run build
-
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -18,8 +11,7 @@ COPY club/ ./club/
 COPY templates/ ./templates/
 COPY data/ ./data/
 COPY manage.py entrypoint.sh ./
-COPY webapp/public/ ./webapp/public/
-COPY --from=frontend /src/static/dist/ ./static/dist/
+COPY static/ ./static/
 RUN python manage.py collectstatic --noinput \
     && mkdir -p /app/media \
     && chown -R football:football /app/media \
