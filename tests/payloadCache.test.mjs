@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadPagePayload, primePayloadCache, readCachedPayload } from "../src/features/page-data/payloadCache.js";
-import { fetchJson } from "../src/shared/lib/fetchJson.js";
+import { loadPagePayload, primePayloadCache, readCachedPayload } from "../static/payloadCache.js";
+import { fetchJson } from "../static/fetchJson.js";
 
 test("cache expires and can be refreshed", () => {
   const now = Date.now;
@@ -59,4 +59,19 @@ test("custom headers preserve JSON Accept", async () => {
     };
     await fetchJson("/api/test/", {headers: {"X-Example": "yes"}});
   } finally {globalThis.fetch = original;}
+});
+
+test("manual refresh bypasses old scores and reports network failures", async () => {
+  const original = globalThis.fetch;
+  const route = {apiPath: "/api/matches/"};
+  try {
+    primePayloadCache(route, {score: "1:0"});
+    globalThis.fetch = async () => ({ok: false, status: 503});
+    await assert.rejects(loadPagePayload(route, {refresh: true}), /503/);
+    globalThis.fetch = async () => ({ok: true, json: async () => ({score: "2:0"})});
+    assert.deepEqual(await loadPagePayload(route, {refresh: true}), {score: "2:0"});
+    assert.deepEqual(readCachedPayload(route), {score: "2:0"});
+  } finally {
+    globalThis.fetch = original;
+  }
 });
