@@ -1,10 +1,12 @@
 from copy import deepcopy
+from datetime import timedelta
 from io import StringIO
 from unittest.mock import patch
 
 from django.core.cache import cache
 from django.core.management import call_command
 from django.test import TestCase
+from django.utils import timezone
 
 from .models import ClubProfile, GalleryItem, Match, NewsPost, Player
 from .services.reference_snapshot import load_snapshot, sync_reference_data
@@ -13,6 +15,20 @@ from .services.reference_snapshot import load_snapshot, sync_reference_data
 class ReleaseRegressionTests(TestCase):
     def setUp(self):
         cache.clear()
+
+    def test_fixture_is_listed_once_and_last_result_is_visible(self):
+        Match.objects.create(opponent="Future FC", start_at=timezone.now() + timedelta(days=1))
+        Match.objects.create(
+            opponent="Past FC",
+            start_at=timezone.now() - timedelta(days=1),
+            status=Match.Status.FINISHED,
+            score_for=2,
+            score_against=1,
+        )
+        response = self.client.get("/")
+        self.assertContains(response, 'class="match" data-kickoff=', count=2)
+        self.assertContains(response, "Past FC")
+        self.assertContains(response, "2:1")
 
     def test_player_deep_link_and_missing_player(self):
         player = Player.objects.create(full_name="Test Player", number=10, position="MF")
