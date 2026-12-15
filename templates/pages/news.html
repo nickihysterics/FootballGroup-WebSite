@@ -1,0 +1,9 @@
+<div class="stories">{% for story in stories %}
+<article>
+  {% if story.cover_url %}<img loading="lazy" src="{{ story.cover_url }}" alt="">{% endif %}
+  <time datetime="{{ story.published_at }}">{{ story.published_label }}</time>
+  <h3 data-en="{{ story.title_en }}">{{ story.title }}</h3>
+  <p data-en="{{ story.excerpt_en }}">{{ story.excerpt }}</p>
+  {% if story.body %}<details><summary data-en="Read story">Читать полностью</summary><p data-en="{{ story.body_en }}">{{ story.body }}</p></details>{% endif %}
+</article>
+{% empty %}<p data-en="No stories yet">Публикаций пока нет</p>{% endfor %}</div>

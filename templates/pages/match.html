@@ -1,0 +1,10 @@
+{% if m %}
+<article class="match" data-kickoff="{{ m.kickoff_iso }}" data-status="{{ m.status }}" data-score="{{ m.result_label }}" data-cup="{{ m.competition }}">
+  <div><time datetime="{{ m.kickoff_iso }}">{{ m.date_label }} · {{ m.time_label }}</time>
+  <small data-en="{{ m.competition_en }}">{{ m.competition }}</small></div>
+  <div><strong data-en="{{ m.opponent_en }}">{{ m.opponent }}</strong>
+  <small data-en="{{ m.venue_en }}">{{ m.venue }}</small></div>
+  <b class="score">{% if m.result_label != "vs" %}{{ m.result_label }}{% else %}—{% endif %}</b>
+  {% if m.summary %}<details><summary data-en="Report">Обзор</summary><p data-en="{{ m.summary_en }}">{{ m.summary }}</p></details>{% endif %}
+</article>
+{% endif %}

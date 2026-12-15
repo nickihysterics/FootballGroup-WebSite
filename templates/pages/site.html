@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+{% with data=initial_payload club=initial_payload.club hero=initial_payload.hero %}
+{% if page_name == "home" %}
+<section class="cover">
+  <div>
+    <small data-en="{{ club.city_en }}">{{ club.city }}</small>
+    <h1 data-en="{{ club.short_name_en }}">{{ club.short_name }}</h1>
+    <a href="/matches/" data-en="Match archive →">Архив матчей →</a>
+  </div>
+  <svg viewBox="0 0 460 340" aria-hidden="true">
+    <g transform="rotate(-19 210 155)" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M45 -70H415V455H45ZM45 192H415M124 -70V35H336V-70"/>
+      <circle cx="230" cy="192" r="55"/>
+      <path stroke-width="5" stroke-dasharray="10 9" d="M83 385Q65 160 268 118T372 -44"/>
+      <g fill="#d7fc52" stroke="none"><circle cx="102" cy="275" r="13"/><circle cx="205" cy="138" r="13"/><circle cx="337" cy="87" r="13"/></g>
+      <path stroke="#d7fc52" stroke-width="7" d="M115 130l25 25m0-25-25 25M295 253l25 25m0-25-25 25"/>
+    </g>
+  </svg>
+</section>
+<div class="season">
+  <div><b>{{ club.stats.wins }}</b><span data-en="Wins">Победы</span></div>
+  <div><b>{{ club.stats.goals }}</b><span data-en="Goals">Голы</span></div>
+  <div><b>{{ club.stats.clean_sheets }}</b><span data-en="Clean sheets">Сухие матчи</span></div>
+</div>
+{% if hero.latest_result %}<h2 data-en="Last result">Последний результат</h2>
+{% include 'pages/match.html' with m=hero.latest_result %}{% endif %}
+{% if hero.featured_match %}<h2 data-en="Schedule">Расписание</h2>
+{% include 'pages/match.html' with m=hero.featured_match %}
+{% for m in hero.next_matches %}{% if m != hero.featured_match %}{% include 'pages/match.html' %}{% endif %}{% endfor %}{% endif %}
+<h2><a href="/media/" data-en="Club news →">Новости клуба →</a></h2>
+{% include 'pages/news.html' with stories=hero.featured_news %}
+<h2><a href="/team/" data-en="Players →">Игроки →</a></h2>
+<div class="grid">{% for p in hero.featured_players %}{% include 'pages/player.html' %}{% endfor %}</div>
+{% if hero.trophies %}<h2 data-en="Honours">Трофеи</h2>
+{% for t in hero.trophies %}<p>{{ t.season }} · <span data-en="{{ t.title_en }}">{{ t.title }}</span></p>{% endfor %}{% endif %}
+{% elif player %}
+<a href="/team/" data-en="← Squad">← Команда</a>
+<section class="profile">
+<strong>{{ player.number }}</strong>
+<div><h1 data-en="{{ player.full_name_en }}">{{ player.full_name }}</h1>
+<p data-position="{{ player.position }}">{{ player.position_label }}</p>
+{% if player.captain %}<b data-en="Captain">Капитан</b>{% endif %}
+{% if player.photo_url %}<img src="{{ player.photo_url }}" alt="">{% endif %}</div>
+</section>
+<div class="grid stats">
+<div><small data-en="Appearances">Матчи</small>{{ player.matches_for_club }}</div>
+<div><small data-en="Minutes">Минуты</small>{{ player.minutes_for_club }}</div>
+<div><small data-en="Goals">Голы</small>{{ player.goals_for_club }}</div>
+<div><small data-en="Yellow / red cards">Жёлтые / красные</small>{{ player.yellow_cards }} / {{ player.red_cards }}</div>
+</div>
+<p>{% if player.height_cm %}{{ player.height_cm }} <span data-en="cm">см</span>{% endif %}
+{% if player.weight_kg %}{{ player.weight_kg }} <span data-en="kg">кг</span>{% endif %}</p>
+<p>{% if player.birth_date %}<time datetime="{{ player.birth_date }}">{{ player.birth_date_label }}</time>{% endif %} <span data-en="{{ player.place_of_birth_en }}">{{ player.place_of_birth }}</span></p>
+<p><span data-en="{{ player.citizenship_en }}">{{ player.citizenship }}</span> · <span data-en="{{ player.previous_club_en }}">{{ player.previous_club }}</span></p>
+<p data-en="{{ player.bio_en }}">{{ player.bio }}</p>
+<p data-en="{{ player.achievements_en }}">{{ player.achievements }}</p>
+{% elif page_name == "team" %}
+<h1 data-en="Squad">Команда</h1>
+{% for group in data.groups %}{% if group.players %}
+<h2 data-position="{{ group.key }}">{{ group.label }}</h2>
+<div class="grid">{% for p in group.players %}{% include 'pages/player.html' %}{% endfor %}</div>
+{% endif %}{% endfor %}
+{% if not data.players %}<p data-en="Squad not yet announced">Состав пока не опубликован</p>{% endif %}
+{% elif page_name == "matches" %}
+<h1 data-en="Matches">Матчи</h1>
+<section id="fixtures">
+<div class="filters" hidden>
+  <label><span data-en="Status">Статус</span><select id="status">
+    <option value="" data-en="All matches">Все матчи</option>
+    <option value="upcoming" data-en="Upcoming">Предстоящие</option>
+    <option value="live" data-en="Live">В игре</option>
+    <option value="finished" data-en="Finished">Завершённые</option>
+    <option value="archived" data-en="Archive">Архив</option>
+  </select></label>
+  <label><span data-en="Competition">Турнир</span><select id="cup"><option value="" data-en="All competitions">Все турниры</option></select></label>
+  <label><span data-en="Month">Месяц</span><select id="month"><option value="" data-en="All months">Все месяцы</option></select></label>
+  <button id="reset" data-en="Clear">Сбросить</button>
+  <button id="refresh" data-en="Check scores">Проверить счёт</button>
+  <span id="refresh-result" role="status"></span>
+  <output aria-live="polite"></output>
+</div>
+{% for m in data.matches %}{% include 'pages/match.html' %}{% endfor %}
+<p id="empty" {% if data.matches %}hidden{% endif %} data-en="No matching fixtures">Подходящих матчей нет</p>
+</section>
+{% elif page_name == "media" %}
+<h1 data-en="Media">Медиа</h1>
+{% include 'pages/news.html' with stories=data.news_items %}
+{% if data.gallery_items %}<h2 data-en="Gallery">Галерея</h2>
+<div class="stories">{% for image in data.gallery_items %}<figure>
+{% if image.image_url %}<a href="{{ image.image_url }}"><img loading="lazy" src="{{ image.image_url }}" alt="{{ image.title }}"></a>{% endif %}
+<figcaption data-en="{{ image.title_en }}">{{ image.title }}</figcaption><p data-en="{{ image.caption_en }}">{{ image.caption }}</p>
+</figure>{% endfor %}</div>{% endif %}
+{% else %}
+<h1 data-en="Contacts">Контакты</h1>
+<h2 data-en="{{ club.stadium_en }}">{{ club.stadium }}</h2>
+<p data-en="{{ club.address_en }}">{{ club.address }}</p>
+<a href="https://yandex.ru/maps/?text={{ club.city|urlencode }}%20{{ club.address|urlencode }}" data-en="View on map →">Показать на карте →</a>
+<p><a href="tel:{{ club.phone }}">{{ club.phone }}</a> · <a href="mailto:{{ club.email }}">{{ club.email }}</a></p>
+{% for channel in data.channels %}<a href="{{ channel.url }}">{{ channel.label }}</a> {% endfor %}
+{% if data.recent_matches %}<h2 data-en="Results">Результаты</h2>{% for m in data.recent_matches %}{% include "pages/match.html" %}{% endfor %}{% endif %}
+{% endif %}
+{% endwith %}
+{% endblock %}

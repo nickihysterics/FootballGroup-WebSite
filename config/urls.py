@@ -7,7 +7,7 @@ from django.db import connection
 from django.http import HttpResponse, JsonResponse
 from django.urls import include, path
 
-ROBOTS_TXT_PATH = Path(__file__).resolve().parent.parent / "webapp" / "public" / "robots.txt"
+ROBOTS_TXT_PATH = Path(__file__).resolve().parent.parent / "static" / "robots.txt"
 
 
 def robots_txt(_request):

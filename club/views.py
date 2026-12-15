@@ -11,8 +11,8 @@ from .payloads import (
 )
 
 
-class ReactPageView(TemplateView):
-    template_name = "pages/react_page.html"
+class PublicPageView(TemplateView):
+    template_name = "pages/site.html"
     page_name = ""
     page_title = "Газпром Футбол"
     payload_builder = None
@@ -28,31 +28,31 @@ class ReactPageView(TemplateView):
         return context
 
 
-class HomeView(ReactPageView):
+class HomeView(PublicPageView):
     page_name = "home"
     page_title = "Газпром Футбол"
     payload_builder = staticmethod(build_home_payload)
 
 
-class TeamView(ReactPageView):
+class TeamView(PublicPageView):
     page_name = "team"
     page_title = "Команда | Газпром Футбол"
     payload_builder = staticmethod(build_team_payload)
 
 
-class MatchListView(ReactPageView):
+class MatchListView(PublicPageView):
     page_name = "matches"
     page_title = "Матчи | Газпром Футбол"
     payload_builder = staticmethod(build_matches_payload)
 
 
-class MediaView(ReactPageView):
+class MediaView(PublicPageView):
     page_name = "media"
     page_title = "Медиа | Газпром Футбол"
     payload_builder = staticmethod(build_media_payload)
 
 
-class ContactsView(ReactPageView):
+class ContactsView(PublicPageView):
     page_name = "contacts"
     page_title = "Контакты | Газпром Футбол"
     payload_builder = staticmethod(build_contacts_payload)
@@ -62,5 +62,9 @@ class PlayerView(TeamView):
     def get_context_data(self, **kwargs):
         player = get_object_or_404(Player, slug=kwargs["player_slug"])
         context = super().get_context_data(**kwargs)
+        context["player"] = next(
+            (item for item in context["initial_payload"]["players"] if item["id"] == player.pk),
+            None,
+        )
         context["page_title"] = f"{player.full_name_ru or player.full_name} | FootballGroup"
         return context
