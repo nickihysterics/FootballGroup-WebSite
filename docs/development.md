@@ -2,12 +2,10 @@
 
 ## Окружение
 
-Python 3.11–3.13, Node.js 22.12+ и npm. Из корня проекта с активированным Python-окружением:
+Python 3.11–3.13, Node.js 22.12+ для тестов. Из корня проекта с активированным Python-окружением:
 
 ```bash
 python -m pip install -r requirements-dev.txt
-npm ci --prefix webapp
-npm run build --prefix webapp
 python manage.py collectstatic --noinput
 python manage.py check
 python manage.py makemigrations --check --dry-run
@@ -15,10 +13,10 @@ python -m coverage run manage.py test
 python -m coverage report --skip-empty
 python -m ruff check .
 python -m ruff format --check .
-npm test --prefix webapp
+node --test tests/*.test.mjs
 ```
 
-`collectstatic` нужен перед тестами шаблонов: при `DEBUG=False` используется WhiteNoise manifest storage. Собранный интерфейс включён в Git для быстрого запуска без Node.js; после изменения `webapp/src` обновляйте `static/dist` вместе с исходниками.
+Перед тестами выполните `python manage.py collectstatic --noinput`. WhiteNoise использует манифест файлов при выключенном DEBUG.
 
 ## Браузер
 
@@ -41,8 +39,6 @@ python scripts/check_browser.py --base-url http://127.0.0.1:8000 --screenshots
 
 - `requirements.in` описывает прямые зависимости; `requirements.txt` закрепляет также транзитивные версии для поддерживаемых платформ.
 - Обновление Python-lock: `uv pip compile --universal requirements.in -o requirements.txt`.
-- `webapp/package-lock.json` фиксирует npm-дерево; используйте `npm ci` для чистой установки.
-- Проверка npm: `npm audit --prefix webapp`.
 - Проверка Python: `pip-audit -r requirements.txt` после отдельной установки `pip-audit`.
 
 Результат аудита зависит от даты базы уязвимостей; зелёный CI не означает пожизненную безопасность зависимостей.
@@ -66,14 +62,13 @@ docker compose exec -T web python manage.py shell -c "from club.tasks import ref
 
 ## CI
 
-Сервер проверяется на Linux/Python 3.11, Windows/Python 3.12, macOS/Python 3.13. Отдельные задания проверяют npm-сборку и браузер, а также полный Docker-стек с PostgreSQL, Redis и задачей Celery. Штатный запуск не создаёт администратора с предустановленным паролем.
+Сервер проверяется на Linux/Python 3.11, Windows/Python 3.12, macOS/Python 3.13. Отдельные задания проверяют модули JavaScript и браузер, а также полный Docker-стек с PostgreSQL, Redis и задачей Celery. Штатный запуск не создаёт администратора с предустановленным паролем.
 
 ## Диагностика
 
 | Симптом | Решение |
 | --- | --- |
 | `Missing staticfiles manifest entry` | Собрать frontend и выполнить `collectstatic` |
-| Изменения JSX не видны | Выполнить `npm run build --prefix webapp`, обновить страницу |
 | `.env` отсутствует | Запустить `python scripts/setup_demo.py`; существующий файл сохраняется |
 | Docker-порт занят | Задать `FOOTBALL_PORT=8001` в `.env` и перезапустить Compose |
 | Нет новых данных после импорта | Проверить выбранный режим импорта и кэш; обновить вкладку |

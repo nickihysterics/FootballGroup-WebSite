@@ -12,6 +12,5 @@
 
 ## Шрифты и библиотеки
 
-Шрифты Exo 2 и Golos Text поставляются локально через Fontsource Variable и распространяются по SIL Open Font License. Тексты лицензий: [Exo 2](docs/licenses/Exo-2-OFL.txt), [Golos Text](docs/licenses/Golos-Text-OFL.txt).
-
-Django, React, Vite, Three.js, Celery, WhiteNoise, Lucide и остальные зависимости сохраняют собственные лицензии. Точные версии перечислены в `requirements.txt` и `webapp/package-lock.json`.
+Golos Text поставляется локально по [SIL Open Font License](docs/licenses/Golos-Text-OFL.txt).
+Серверные зависимости и версии указаны в `requirements.txt`. Каждая библиотека сохраняет собственную лицензию.

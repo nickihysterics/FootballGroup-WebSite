@@ -1,31 +1,34 @@
-<div align="center">
-  <img src="docs/icon.svg" width="88" height="88" alt="FootballGroup">
-  <h1>FootballGroup</h1>
-  <p><strong>Сайт футбольного клуба как учебный проект</strong></p>
-  <p>Django, React, PostgreSQL и Celery: от состава команды<br>и календаря матчей до управления контентом и кэширования.</p>
-  <p>
+<p align="center"><strong>Учебный проект · Сайт футбольного клуба</strong></p>
+<p align="center"><img src="docs/icon.svg" width="100" alt="FootballGroup"></p>
+<h1 align="center">FootballGroup</h1>
+<p align="center">Состав, календарь матчей и новости на двух языках.<br>Управление контентом через Django Admin.</p>
+<p align="center">
+  <a href="docs/design-system.md">Дизайн-система</a> ·
+  <a href="docs/architecture.md">Архитектура и карта сайта</a> ·
+  <a href="docs/admin-operations.md">Работа в CMS</a> ·
+  <a href="docs/development.md">Разработка</a> ·
+  <a href="#быстрый-старт">Запуск</a>
+</p>
+<p align="center">
     <a href="https://github.com/nickihysterics/FootballGroup-WebSite/actions/workflows/ci.yml"><img src="https://github.com/nickihysterics/FootballGroup-WebSite/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
     <img src="https://img.shields.io/badge/Python-3.11–3.13-3776AB?logo=python&logoColor=white" alt="Python 3.11–3.13">
     <img src="https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white" alt="Django 5.2">
-    <img src="https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white" alt="React 18">
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-071f3b" alt="MIT"></a>
-  </p>
-  <p><a href="#быстрый-старт">Запустить</a> · <a href="#демонстрация">Демонстрация</a> · <a href="docs/architecture.md">Архитектура</a> · <a href="https://github.com/nickihysterics/FootballGroup-WebSite/releases">Релизы</a></p>
-</div>
+</p>
 
 ![Главная страница FootballGroup](docs/screenshots/home-desktop.png)
 
 ## О проекте
 
-**FootballGroup** — учебно-демонстрационный сайт футбольного клуба с публичными страницами, RU/EN интерфейсом, Django Admin и JSON API. На его примере можно разобрать серверные шаблоны, SPA-навигацию, двуязычный контент, реляционные данные, кэш и фоновые задачи.
+**FootballGroup** — учебно-демонстрационный сайт футбольного клуба с публичными страницами, RU/EN интерфейсом, Django Admin и JSON API. На его примере можно разобрать серверные шаблоны, маршрутизацию Django, двуязычный контент, реляционные данные, кэш и фоновые задачи.
 
-Проект сохраняет визуальный стиль исходной работы «Газпром Футбол». **Сайт неофициальный**: название, эмблема и историческое наполнение используются для демонстрации. Матчи, биографии и публикации — архивный снимок исходной работы; приложение не получает актуальные результаты соревнований и не продаёт билеты. Эти границы обозначены в самом интерфейсе.
+Проект использует данные исходной работы «Газпром Футбол». **Сайт неофициальный**: название, эмблема и историческое наполнение используются для демонстрации. Матчи, биографии и публикации — архивный снимок исходной работы; приложение не получает актуальные результаты соревнований и не продаёт билеты. Эти границы обозначены в самом интерфейсе.
 
 ## Возможности
 
 | Раздел | Что доступно |
 | --- | --- |
-| Главная | Сводные показатели, матч, игроки, новости, клубная программа и 3D-сцена |
+| Главная | Статистика клуба, расписание, игроки, новости и трофеи |
 | Команда | Группы по позициям, карточки игроков, капитан и отдельные профили |
 | Матчи | Календарь, результаты, фильтры по типу, турниру и месяцу |
 | Медиа | Новости и галерея на базе импортированного контента |
@@ -45,7 +48,7 @@
 
 ## Быстрый старт
 
-Нужны **Python 3.11–3.13** и Git. Для просмотра готового интерфейса Node.js не требуется: сборка включена в репозиторий.
+Нужны **Python 3.11–3.13** и Git. Для просмотра готового интерфейса достаточно Django. Node.js используется для тестов.
 
 ```bash
 git clone https://github.com/nickihysterics/FootballGroup-WebSite.git
@@ -112,7 +115,7 @@ docker compose down
 3. Переключите RU/EN и сравните названия, даты и биографии.
 4. Откройте «Матчи», примените фильтр турнира или месяца.
 5. Создайте администратора, измените игрока и обновите публичную страницу.
-6. Разберите `/api/team/` и сопоставьте JSON с React-компонентом.
+6. Разберите `/api/team/` и сопоставьте JSON с шаблоном состава.
 7. В Docker выполните задачу Celery и сравните кэшированный матч-хаб с данными базы.
 
 [Архитектура и задания для разбора](docs/architecture.md) · [Разработка и проверки](docs/development.md)
@@ -122,8 +125,7 @@ docker compose down
 | Слой | Технологии |
 | --- | --- |
 | Сервер | Django 5.2, Gunicorn, WhiteNoise |
-| Интерфейс | React 18, Vite 7, React Router, Tailwind CSS 4 |
-| Визуализация | Three.js и React Three Fiber |
+| Интерфейс | HTML, CSS, стандартные модули JavaScript, SVG |
 | Данные | SQLite / PostgreSQL, локальный JSON-снимок |
 | Кэш и очередь | Redis, Celery, Celery Beat |
 | Инфраструктура | Docker Compose, Nginx, GitHub Actions |
@@ -131,17 +133,16 @@ docker compose down
 ```text
 club/                 модели, payloads, API, админка, импорт, задачи и тесты
 config/               настройки Django, маршруты, WSGI/ASGI и Celery
-webapp/src/           React: страницы, виджеты, UI и локализация
-webapp/tests/         тесты кэша, HTTP-клиента и статусов матчей
-static/dist/          готовый интерфейс и локальные шрифты
-templates/            HTML-каркас, начальный JSON и fallback
+tests/                тесты кэша, HTTP-клиента и статусов матчей
+static/               готовый интерфейс и локальные шрифты
+templates/            серверные страницы и фрагменты
 data/                 исторический демонстрационный снимок
 infra/nginx/          конфигурация локального reverse proxy
 scripts/              подготовка .env и браузерная проверка
 docs/                 архитектура, аудит копий, лицензии и скриншоты
 ```
 
-Django отдаёт HTML с начальными данными через `json_script`. React монтируется в каркас и получает последующие страницы через API. При отключённом JavaScript доступен упрощённый серверный вариант; интерактивные фильтры и 3D требуют JavaScript.
+Django формирует страницу целиком. Скрипты переключают язык, фильтруют матчи и запрашивают обновление счёта через API.
 
 ## API
 
@@ -166,7 +167,7 @@ curl http://127.0.0.1:8000/api/team/
 
 ## Демо-данные и импорт
 
-Снимок находится в `data/reference_snapshot.json`: 27 игроков, 55 матчей, 5 новостей и 5 элементов галереи, а также профиль клуба и достижения. Внешние фотографии в поставляемом снимке отключены. Шрифты входят в сборку, поэтому после установки зависимостей демонстрация не требует внешнего API или CDN; ссылки на карты остаются внешними.
+Снимок находится в `data/reference_snapshot.json`: 27 игроков, 55 матчей, 5 новостей и 5 элементов галереи, а также профиль клуба и достижения. Внешние фотографии в поставляемом снимке отключены. Шрифты хранятся в `static/`, поэтому после установки зависимостей демонстрация не требует внешнего API или CDN; ссылки на карты остаются внешними.
 
 ```bash
 # Заполнить только пустую базу
@@ -203,14 +204,13 @@ python manage.py sync_reference_snapshot --replace
 python -m pip install -r requirements-dev.txt
 python manage.py collectstatic --noinput
 python manage.py test
-npm ci --prefix webapp
-npm test --prefix webapp
-npm run build --prefix webapp
+node --test tests/*.test.mjs
+node --check static/site.js
 python -m playwright install chromium
 python scripts/check_browser.py
 ```
 
-CI проверяет сервер на Linux, Windows и macOS, сборку React, браузерный сценарий и Docker с PostgreSQL/Celery. [Полные команды, покрытие и диагностика](docs/development.md).
+CI проверяет сервер на Linux, Windows и macOS, модули JavaScript, браузерный сценарий и Docker с PostgreSQL/Celery. [Полные команды, покрытие и диагностика](docs/development.md).
 
 Среди регрессионных проверок: откат ошибочного импорта, сохранение пользовательских данных при seed, повторяемый импорт, прямые ссылки на игроков, отказ кэша и отмена одного подписчика общего HTTP-запроса.
 
