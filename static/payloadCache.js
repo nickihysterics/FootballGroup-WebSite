@@ -1,4 +1,4 @@
-import { fetchJson } from "../../shared/lib/fetchJson.js";
+import { fetchJson } from "./fetchJson.js";
 
 const payloadCache = new Map();
 const inflightPayloads = new Map();
@@ -21,23 +21,17 @@ export function primePayloadCache(route, payload) {
   if (key && payload) payloadCache.set(key, { payload, expiresAt: Date.now() + CACHE_TTL });
 }
 
-export async function loadPagePayload(route) {
+export async function loadPagePayload(route, { refresh = false } = {}) {
   const key = getCacheKey(route);
   if (!key) throw new Error("Cannot load page payload without route.apiPath");
   const cached = readCachedPayload(route);
-  if (cached) return cached;
+  if (!refresh && cached) return cached;
   if (inflightPayloads.has(key)) return inflightPayloads.get(key);
   // Запрос общий: уход одной страницы не должен отменять запрос для другой.
   // Таймаут задаётся в fetchJson; подписчики сами игнорируют устаревший результат.
-  const promise = fetchJson(key)
+  const promise = fetchJson(key, refresh ? {cache: "no-store"} : {})
     .then(payload => { primePayloadCache(route, payload); return payload; })
     .finally(() => inflightPayloads.delete(key));
   inflightPayloads.set(key, promise);
   return promise;
-}
-
-export function prefetchPagePayload(route) {
-  const key = getCacheKey(route);
-  if (!key || readCachedPayload(route) || inflightPayloads.has(key)) return;
-  loadPagePayload(route).catch(() => {});
 }
