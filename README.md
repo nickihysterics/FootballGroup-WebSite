@@ -10,7 +10,7 @@
   <a href="#быстрый-старт">Запуск</a>
 </p>
 <p align="center">
-    <a href="https://github.com/nickihysterics/FootballGroup-WebSite/actions/workflows/ci.yml"><img src="https://github.com/nickihysterics/FootballGroup-WebSite/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+    <a href="https://github.com/nickihysterics/football-club/actions/workflows/ci.yml"><img src="https://github.com/nickihysterics/football-club/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
     <img src="https://img.shields.io/badge/Python-3.11–3.13-3776AB?logo=python&logoColor=white" alt="Python 3.11–3.13">
     <img src="https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white" alt="Django 5.2">
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-071f3b" alt="MIT"></a>
@@ -51,8 +51,8 @@
 Нужны **Python 3.11–3.13** и Git. Для просмотра готового интерфейса достаточно Django. Node.js используется для тестов.
 
 ```bash
-git clone https://github.com/nickihysterics/FootballGroup-WebSite.git
-cd FootballGroup-WebSite
+git clone https://github.com/nickihysterics/football-club.git
+cd football-club
 python -m venv .venv
 ```
 
